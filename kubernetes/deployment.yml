@@ -14,6 +14,6 @@ spec:
     spec:
       containers:
         - name: next-pipeline-demo
-          image: placeholder/image:v1-0
+          image: abdulhadi3906/next-pipeline-demo:v1-1
           ports:
             - containerPort: 3000
