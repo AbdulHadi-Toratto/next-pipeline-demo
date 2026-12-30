@@ -1,0 +1,20 @@
+name: ZiCON DevCloud Deploy
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  frontend:
+    uses: AbdulHadi-Toratto/zicon-pipeline-templates/.github/workflows/reusable-frontend-gitops.yml@main
+    with:
+      app_name: next-pipeline-demo
+      working_directory: '.'
+      docker_image: abdulhadi3906/next-pipeline-demo
+      k8s_manifest_path: kubernetes/deployment.yml
+      argocd_app_name: next-pipeline-demo
+    secrets: inherit

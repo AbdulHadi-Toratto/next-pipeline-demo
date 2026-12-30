@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: next-pipeline-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: next-pipeline-demo
+  template:
+    metadata:
+      labels:
+        app: next-pipeline-demo
+    spec:
+      containers:
+        - name: next-pipeline-demo
+          image: placeholder/image:v1-0
+          ports:
+            - containerPort: 3000
